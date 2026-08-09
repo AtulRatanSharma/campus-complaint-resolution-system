@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ResolveFlow | Campus Complaint Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">R</div>
+        <div>
+          <strong>ResolveFlow</strong>
+          <span>Campus Complaint Tracker</span>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="report">Report Complaint</button>
+        <button class="nav-item" data-view="browse">Browse Complaints</button>
+        <button class="nav-item" data-view="mine">My Complaints</button>
+        <button class="nav-item" data-view="admin">Resolution Admin</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        API connected
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CAMPUS OPERATIONS</p>
+          <h1 id="pageTitle">Complaint overview</h1>
+          <p id="pageSubtitle">A clear view of reports, assignments and resolution progress.</p>
+        </div>
+        <a class="docs-link" href="/docs" target="_blank">Open Swagger</a>
+      </header>
+
+      <section id="view-overview" class="view active">
+        <div class="metrics">
+          <article class="metric-card"><span>Total complaints</span><strong id="metricTotal">0</strong><small>All reported issues</small></article>
+          <article class="metric-card"><span>Open</span><strong id="metricOpen">0</strong><small>Awaiting action</small></article>
+          <article class="metric-card"><span>In progress</span><strong id="metricProgress">0</strong><small>Being worked on</small></article>
+          <article class="metric-card"><span>Resolved</span><strong id="metricResolved">0</strong><small>Completed resolutions</small></article>
+        </div>
+
+        <div class="grid two">
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Latest complaints</h2></div></div>
+            <div id="recentComplaints" class="stack empty-state">No complaints yet.</div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">WORKFLOW</p><h2>How ResolveFlow works</h2></div></div>
+            <ol class="workflow">
+              <li><b>1</b><div><strong>Report</strong><span>Student submits an issue with category and priority.</span></div></li>
+              <li><b>2</b><div><strong>Assign</strong><span>Admin assigns the complaint to responsible staff.</span></div></li>
+              <li><b>3</b><div><strong>Track</strong><span>Progress updates and status changes build history.</span></div></li>
+              <li><b>4</b><div><strong>Resolve</strong><span>Complaint is marked resolved or reopened if needed.</span></div></li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-report" class="view">
+        <article class="panel form-panel">
+          <div class="panel-head"><div><p class="eyebrow">NEW REPORT</p><h2>Report a campus issue</h2><p>Give the resolution team enough detail to understand the problem.</p></div></div>
+          <form id="complaintForm" class="form-grid">
+            <label class="full">Title<input name="title" required minlength="3" placeholder="Wi-Fi unavailable in Block B" /></label>
+            <label>Category<select name="category" required><option>Hostel</option><option>Wi-Fi</option><option>Classroom</option><option>Transport</option><option>Maintenance</option><option>Other</option></select></label>
+            <label>Priority<select name="priority" required><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></label>
+            <label>Your name<input name="reported_by" required placeholder="Atul Sharma" /></label>
+            <label>Email<input name="reporter_email" type="email" required placeholder="student@example.com" /></label>
+            <label class="full">Description<textarea name="description" required minlength="10" rows="6" placeholder="Describe what happened, where it happened and how it affects you."></textarea></label>
+            <div class="form-actions full"><button class="primary" type="submit">Submit complaint</button></div>
+          </form>
+        </article>
+      </section>
+
+      <section id="view-browse" class="view">
+        <article class="panel">
+          <div class="panel-head split"><div><p class="eyebrow">COMPLAINT DIRECTORY</p><h2>Browse complaints</h2></div><button id="refreshBrowse" class="secondary">Refresh</button></div>
+          <div class="filters">
+            <select id="filterStatus"><option value="">All statuses</option><option>Open</option><option>Assigned</option><option>In Progress</option><option>Resolved</option><option>Reopened</option><option>Closed</option></select>
+            <select id="filterCategory"><option value="">All categories</option><option>Hostel</option><option>Wi-Fi</option><option>Classroom</option><option>Transport</option><option>Maintenance</option><option>Other</option></select>
+            <select id="filterPriority"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select>
+          </div>
+          <div id="browseList" class="complaint-list empty-state">No complaints found.</div>
+        </article>
+      </section>
+
+      <section id="view-mine" class="view">
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">STUDENT VIEW</p><h2>Track my complaints</h2><p>Search using the same email used while reporting.</p></div></div>
+          <div class="inline-search"><input id="mineEmail" type="email" placeholder="student@example.com" /><button id="loadMine" class="primary">Find complaints</button></div>
+          <div id="mineList" class="complaint-list empty-state">Enter your email to load complaints.</div>
+        </article>
+      </section>
+
+      <section id="view-admin" class="view">
+        <article class="panel">
+          <div class="panel-head split"><div><p class="eyebrow">ADMIN DEMO</p><h2>Resolution desk</h2><p>Assign staff, move complaints through the workflow and add progress notes.</p></div><button id="refreshAdmin" class="secondary">Refresh</button></div>
+          <div id="adminList" class="complaint-list empty-state">No complaints available.</div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

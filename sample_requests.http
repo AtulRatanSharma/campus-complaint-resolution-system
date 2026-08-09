@@ -1,0 +1,21 @@
+### Health
+GET http://127.0.0.1:8000/api/health
+
+### Create complaint
+POST http://127.0.0.1:8000/api/complaints
+Content-Type: application/json
+
+{
+  "title": "Wi-Fi unavailable in Block B",
+  "description": "The hostel Wi-Fi has been unavailable since yesterday evening.",
+  "category": "Wi-Fi",
+  "priority": "High",
+  "reported_by": "Atul Sharma",
+  "reporter_email": "atul@example.com"
+}
+
+### List complaints
+GET http://127.0.0.1:8000/api/complaints
+
+### Filter complaints
+GET http://127.0.0.1:8000/api/complaints?status=Open&category=Wi-Fi
